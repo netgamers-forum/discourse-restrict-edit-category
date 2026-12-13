@@ -22,15 +22,7 @@ export default {
           showCategoryChooser: false,
         });
         // Prevent editing category from Edit First Post (courtesy of @Canapin)
-        api.modifyClass("component:composer-title", {
-          pluginId: "PreventCategoryChangeComposerFirst",
-          didInsertElement: function () {
-            let categoryInput = document.getElementsByClassName("category-input")[0];
-            if (categoryInput) {
-              categoryInput.remove();
-            }
-          },
-        });
+        document.body.classList.add("restrict-edit-category");
       }
     });
   },
